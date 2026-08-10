@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="./script.js"></script>
+</head>
+
+<body class="bg-sky-100">
+
+  <!-- Top bar -->
+  <div class="flex justify-between items-center px-8 py-4 shadow bg-sky-50">
+    <h1 id="head1" class="text-sky-700 text-xl font-bold">Welcome user</h1>
+    <button onclick="logout()" 
+      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow">
+      Logout
+    </button>
+  </div>
+
+  <!-- Heading -->
+  <h1 class="text-3xl text-center mt-10 mb-8 text-sky-700 font-bold">Add Employee Details</h1>
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 px-6">
+
+    <!-- Image Section -->
+    <div class="flex justify-center">
+      <img src="https://cdni.iconscout.com/illustration/premium/thumb/task-registration-2081679-1756042.png"
+        alt="Employee" class="w-[300px] md:w-[350px] p-2 mt-4">
+    </div>
+
+    <!-- Add Employee Form -->
+    <div>
+      <form id="form" class="shadow rounded-xl p-8 bg-sky-50">
+        <input id="empid" type="text" placeholder="Employee Id"
+          class="w-full mb-3 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        <input id="empname" type="text" placeholder="Employee Name"
+          class="w-full mb-3 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        <input id="empaddr" type="text" placeholder="Employee Address"
+          class="w-full mb-3 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        <input id="empdesg" type="text" placeholder="Employee Designation"
+          class="w-full mb-3 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        <input id="empexp" type="text" placeholder="Employee Experience"
+          class="w-full mb-3 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        <input id="empsal" type="text" placeholder="Employee Salary"
+          class="w-full mb-5 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+
+        <button onclick="addEmployee()" type="button"
+          class="w-full bg-sky-700 hover:bg-sky-800 text-white px-4 py-2 rounded-lg shadow">
+          Add Employee
+        </button>
+      </form>
+    </div>
+
+    <!-- Search Form -->
+    <div>
+      <form class="shadow rounded-xl p-8 bg-sky-50">
+        <input id="emp" type="text" placeholder="Search Id"
+          class="w-full mb-3 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+
+        <button onclick="searchEmployee()" type="button"
+          class="w-full bg-sky-700 hover:bg-sky-800 text-white px-4 py-2 rounded-lg shadow mt-3">
+          Search
+        </button>
+
+        <div id="result" class="mt-5"></div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- ================= JS Logic ================= -->
+<script>
+  let user=localStorage.getItem('username')
+  document.getElementById('head1').innerHTML=`welcome ${user}`
+</script>
+
+</body>
+</html>
